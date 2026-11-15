@@ -1,0 +1,13 @@
+{
+  // 必须与 pubspec.yaml 的 name 一致（工具生成的 GeneratedPluginRegistrant 用它作为 import 路径）
+  "name": "harmony_permission",
+  // 与 pubspec.yaml 的 version 保持一致，避免两处各说各话（未发布到 ohpm，仅本地 file 依赖）
+  "version": "0.1.0",
+  "description": "鸿蒙运行时权限的通用申请通道",
+  "main": "index.ets",
+  "author": "oh-flutter",
+  "license": "MIT",
+  "dependencies": {
+    "@ohos/flutter_ohos": "file:libs/flutter.har"
+  }
+}

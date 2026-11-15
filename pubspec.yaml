@@ -1,0 +1,41 @@
+name: harmony_permission
+description: >-
+  Runtime permission channel for HarmonyOS / OpenHarmony: check and request
+  permissions by name with a typed enum, and tell "denied just now" from
+  "no dialog anymore". OHOS is the only platform implementation.
+version: 0.1.0
+publish_to: none
+homepage: https://atomgit.com/oh-flutter/harmony_permission
+repository: https://atomgit.com/oh-flutter/harmony_permission
+issue_tracker: https://atomgit.com/oh-flutter/harmony_permission/issues
+documentation: https://atomgit.com/oh-flutter/harmony_permission/blob/main/README.OpenHarmony_CN.md
+license: MIT
+topics:
+  - flutter
+  - plugin
+  - harmonyos
+  - openharmony
+  - permissions
+
+environment:
+  sdk: '>=3.11.0 <4.0.0'
+  flutter: '>=3.41.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  plugin:
+    platforms:
+      ohos:
+        # 重要：与 ohos/oh-package.json5 的 name 必须一致。
+        # GeneratedPluginRegistrant 用 **pubspec 的 name** 作为 import 路径
+        # （`import HarmonyPermissionPlugin from 'harmony_permission'`），har 包名不一致会解析不到。
+        package: harmony_permission
+        pluginClass: HarmonyPermissionPlugin

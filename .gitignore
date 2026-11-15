@@ -1,0 +1,26 @@
+# Dart / Flutter
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+build/
+doc/api/
+# 插件本体不锁依赖；example 是应用，它的 lock 要入库
+/pubspec.lock
+
+# 平台产物
+ohos/build/
+example/ohos/build/
+example/ohos/oh_modules/
+example/ohos/node_modules/
+example/ohos/local.properties
+
+# DevEco 自动签名会把证书绝对路径与加密口令写进这个文件：
+# 本机用它构建，入库只保留模板（build-profile.example.json5）。
+example/ohos/build-profile.json5
+
+# 编辑器与系统
+.idea/
+.vscode/
+.DS_Store
+*.iml

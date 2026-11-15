@@ -1,0 +1,25 @@
+name: harmony_permission_example
+description: "演示 harmony_permission 插件的用法。"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.5
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # 待开发的插件本体，从仓库根目录解析。
+  harmony_permission:
+    path: ../
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

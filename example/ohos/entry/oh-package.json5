@@ -1,0 +1,11 @@
+
+{
+  "name": "entry",
+  "version": "1.0.0",
+  "description": "harmony_permission 示例应用的鸿蒙入口模块",
+  "main": "",
+  "author": "oh-flutter",
+  "license": "MIT",
+  "dependencies": {},
+}
+

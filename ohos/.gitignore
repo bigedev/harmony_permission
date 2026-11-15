@@ -1,0 +1,13 @@
+/node_modules
+/oh_modules
+/local.properties
+/.preview
+/.idea
+/build
+/.cxx
+/.test
+/BuildProfile.ets
+/oh-package-lock.json5
+# 构建时由 flutter 工具写入的 har（oh-package.json5 里的 file:libs/flutter.har）
+/libs
+/har

@@ -1,0 +1,28 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "module description"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "description"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "权限库演示"
+    },
+    {
+      "name": "camera_reason",
+      "value": "Demonstrates a user_grant permission request (camera)"
+    },
+    {
+      "name": "microphone_reason",
+      "value": "Demonstrates a user_grant permission request (microphone)"
+    },
+    {
+      "name": "location_reason",
+      "value": "Demonstrates a user_grant permission request (approximate location)"
+    }
+  ]
+}

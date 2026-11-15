@@ -1,0 +1,28 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "模块描述"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "description"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "权限库演示"
+    },
+    {
+      "name": "camera_reason",
+      "value": "演示运行时权限申请（相机）"
+    },
+    {
+      "name": "microphone_reason",
+      "value": "演示运行时权限申请（麦克风）"
+    },
+    {
+      "name": "location_reason",
+      "value": "演示运行时权限申请（模糊位置）"
+    }
+  ]
+}

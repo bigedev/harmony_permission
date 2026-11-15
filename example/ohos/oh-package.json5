@@ -1,0 +1,13 @@
+{
+  "modelVersion": "5.1.0",
+  "name": "harmony_permission_example",
+  "version": "1.0.0",
+  "description": "harmony_permission 示例应用的鸿蒙工程",
+  "main": "",
+  "author": "oh-flutter",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {
+    "@ohos/hypium": "1.0.6"
+  }
+}

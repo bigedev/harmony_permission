@@ -1,0 +1,24 @@
+/node_modules
+/oh_modules
+/local.properties
+/.idea
+
+# DevEco 会把本机签名材料（证书路径 + 加密口令）写进 build-profile.json5：
+# 该文件不入库，改用模板（克隆后 cp build-profile.example.json5 build-profile.json5）。
+/build-profile.json5
+**/build
+/.hvigor
+.cxx
+/.clangd
+/.clang-format
+/.clang-tidy
+**/.test
+**/BuildProfile.ets
+**/oh-package-lock.json5
+/package.json
+/package-lock.json
+
+**/src/main/resources/rawfile/flutter_assets/
+**/libs/**/libapp.so
+**/libs/**/libflutter.so
+**/libs/**/libvmservice_snapshot.so
