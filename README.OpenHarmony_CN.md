@@ -98,7 +98,7 @@ final bool granted = await ensureQuietly(OhosPermission.readPasteboard);
 
 ### 1.3 演示应用
 
-仓库里的 `example` 是可运行的鸿蒙示例：左侧选权限、跑 `check` / `request` / `ensure`，右侧打印结果与官方 metadata（级别 / 授权方式 / 分类 / since / 变更）；下拉右侧的「权限列表」把 267 条权限摊开，可按分类、级别、授权方式、起始版本筛选，点一行回填到面板。
+仓库里的 `example` 是可运行的鸿蒙示例：左侧选权限、跑 `check` / `request` / `ensure`，右侧打印结果与官方 metadata（级别 / 授权方式 / 分类 / since / 变更）；下拉右侧的「权限列表」把 300 条权限摊开，可按分类、级别、授权方式、起始版本筛选，点一行回填到面板。
 
 | 控制面板 | 权限列表 |
 | --- | --- |
@@ -112,7 +112,7 @@ final bool granted = await ensureQuietly(OhosPermission.readPasteboard);
 | 申请授权 | `HarmonyPermission.request`，一次可传多个权限，系统只弹一个汇总框 | yes |
 | 先查后申 | `HarmonyPermission.ensure`，已授予不打扰用户 | yes |
 | 区分「刚拒绝 / 不再弹框」 | `request` 的返回值带 `dialogShown`（本次是否真的弹了框）与 `errorReason`（申请失败原因），不用再调第二个方法 | yes |
-| 权限名枚举 | `OhosPermission` 267 项，含 `level` / `grantMode` / `category` / `since` / 官方说明 | yes |
+| 权限名枚举 | `OhosPermission` 300 项，含 `level` / `grantMode` / `category` / `since` / 官方说明 | yes |
 | 字符串反查 | `OhosPermission.fromValue('ohos.permission.X')` | yes |
 | 判断是否需弹窗 | `OhosPermission.needsUserGrant`（`grantMode == PermissionGrantMode.userGrant`） | yes |
 | 判断是否需 ACL | `OhosPermission.needsAcl`（等同 `restricted`：受限开放权限必须在 Profile 里声明 `acls`） | yes |
@@ -157,13 +157,15 @@ final bool granted = await ensureQuietly(OhosPermission.readPasteboard);
 - **为应用申请 ACL**：ACL 受限权限（如 `ohos.permission.READ_PASTEBOARD`）要在华为开发者（AppGallery Connect）为**应用**提交受限权限申请，审核通过后签名 Profile 才能带上对应的 `acls`。本地调试可用带该 ACL 的调试 Profile，**上架包必须用审核通过的**；没拿到 ACL 就先别在 `module.json5` 里声明——声明了但 Profile 里没有 `acls`，安装会直接失败（`install failed due to grant request permissions failed`）。
 - **隐私标签如实录入**：上架版本在「隐私标签信息录入」中要按应用**真实行为**选择「关联用户数据」。用本插件读剪贴板即属于读取用户数据，不要为了过审隐去；申报与实际行为不一致会被驳回或下架。评审问起时，`reason` 文案（为什么需要读剪贴板、什么时候读）与 1.2 里「只在用户主动粘贴且读不到内容时申请」的策略就是答复依据。
 
+> `needsAcl` 对应文档「受限开放权限」分类（当前 113 项），不是 AGC「ACL权限」页签里的可申请条数；后者按账号与应用动态过滤，上架前以 AGC 页签为准。
+>
 > 拿不到 ACL 或用户拒绝时不必让功能崩：按 `example/lib/pasteboard_permission.dart` 兜底即可——`check` / `ensure` 返回 `false`，读剪贴板失败退回应用内缓存，行为与「没这个权限」一致。
 
 ## 4. API
 
 ### 4.1 OhosPermission（枚举）
 
-由 `tool/sync_permissions.dart` 从华为开发者文档生成，`lib/src/permissions.g.dart` 不手改。共 267 项。
+由 `tool/sync_permissions.dart` 从华为开发者文档生成，`lib/src/permissions.g.dart` 不手改。共 300 项；5 个分类页地址取自 [应用权限列表](https://developer.huawei.com/consumer/cn/doc/doccenter-capabilities/app-permissions) 索引页。
 
 | 成员 / 方法 | 类型 | 说明 | 默认值 | ohos 支持 |
 | --- | --- | --- | --- | --- |
@@ -191,7 +193,7 @@ final bool granted = await ensureQuietly(OhosPermission.readPasteboard);
 
 | 常量 | 类型 | 说明 |
 | --- | --- | --- |
-| `permissionsDocUpdatedAt` | `Map<PermissionCategory, String>` | 抓取时各分类页的官方更新时间，如 `2026-11-13 21:28` |
+| `permissionsDocUpdatedAt` | `Map<PermissionCategory, String>` | 抓取时各分类页的官方更新时间，如 `2026-12-08 16:50` |
 | `permissionsGeneratedAt` | `String` | 本文件生成时间（ISO 8601） |
 
 要确认引用的插件版本是否满足当前开发要求，把 `permissionsDocUpdatedAt` 与官网当前页面的更新时间比对即可；本仓每个 CHANGELOG 版本条目都记录了对应的快照基点。
@@ -320,7 +322,7 @@ harmony_permission/
 
 2. **Dart 层适配**（`harmony_permission.dart` / `permissions.g.dart`）：
    - `check` / `request` / `ensure` 三个静态方法，`request` 把同序结果映射回枚举键；
-   - 267 个权限枚举由脚本生成，字段来自官方文档（级别、授权方式、分类页、起始版本），级别与授权方式是枚举而非字符串。
+   - 300 个权限枚举由脚本生成，字段来自官方文档（级别、授权方式、分类页、起始版本），级别与授权方式是枚举而非字符串。
 
 3. **其他适配点**（`tool/sync_permissions.dart`）：
    - 华为文档中心是 Angular SPA，脚本用本机 Chrome 渲染后取 DOM；
@@ -335,7 +337,7 @@ harmony_permission/
 ## 6. 遗留问题
 
 - 只有 OHOS 实现。Android / iOS 上调用会抛 `MissingPluginException`，调用方需自行兜底（见 `example/lib/pasteboard_permission.dart`）。
-- 权限枚举是文档快照（2026-11-15，267 项）。华为新增权限或改版时需要重跑 `dart run tool/sync_permissions.dart`；文档出现新的级别 / 授权方式 / 分类时，脚本会在生成前失败并打印该值，补一行映射即可。
+- 权限枚举是文档快照（2026-12-08，300 项）。华为新增权限或改版时需要重跑 `dart run tool/sync_permissions.dart`；文档出现新的级别 / 授权方式 / 分类时，脚本会在生成前失败并打印该值，补一行映射即可。
 - 尚未发布到 pub.dev（`publish_to: none`），也没有独立 git tag。
 - `request` 一次传多个权限时，系统只弹一个汇总框；分组策略（哪些一起申请）留给宿主决定，插件不代劳。
 

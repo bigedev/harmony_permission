@@ -3,9 +3,9 @@
 // 重新生成：dart run tool/sync_permissions.dart
 // 来源：华为开发者文档「应用权限」各分类页
 //       https://developer.huawei.com/consumer/cn/doc/doccenter-capabilities/app-permissions
-// 抓取时间：2026-11-15T12:20:55.356292
-// 文档更新时间：开放权限（系统授权） 2026-11-11 10:59；开放权限（用户授权） 2026-09-09 14:54；受限开放权限 2026-11-13 21:28；企业类应用可用权限 2026-11-11 10:59；MDM 应用可用权限 2026-11-11 10:59
-// 权限数量：267（其中 267 个带官方说明）
+// 抓取时间：2026-12-08T17:32:15.201663
+// 文档更新时间：开放权限（系统授权） 2026-11-11 10:59；开放权限（用户授权） 2026-09-09 14:54；受限开放权限 2026-12-08 16:50；企业类应用可用权限 2026-12-08 16:50；MDM 应用可用权限 2026-12-08 16:50
+// 权限数量：300（其中 300 个带官方说明）
 //
 // 用法：HarmonyPermission.check(OhosPermission.readPasteboard)
 // 新增权限后重跑脚本即可；申请前仍别忘了在宿主的 module.json5 里声明。
@@ -67,13 +67,13 @@ const Map<PermissionCategory, String> permissionsDocUpdatedAt =
     <PermissionCategory, String>{
   PermissionCategory.openSystemGrant: '2026-11-11 10:59',
   PermissionCategory.openUserGrant: '2026-09-09 14:54',
-  PermissionCategory.restricted: '2026-11-13 21:28',
-  PermissionCategory.enterprise: '2026-11-11 10:59',
-  PermissionCategory.mdm: '2026-11-11 10:59',
+  PermissionCategory.restricted: '2026-12-08 16:50',
+  PermissionCategory.enterprise: '2026-12-08 16:50',
+  PermissionCategory.mdm: '2026-12-08 16:50',
 };
 
 /// 本文件生成时间（重跑 `tool/sync_permissions.dart` 即刷新）。
-const String permissionsGeneratedAt = '2026-11-15T12:20:55.356292';
+const String permissionsGeneratedAt = '2026-12-08T17:32:15.201663';
 
 /// 鸿蒙权限名（`ohos.permission.*`）的枚举形态。
 ///
@@ -351,8 +351,6 @@ enum OhosPermission {
   /// ohos.permission.ACCESS_USER_FULL_DISK · system_basic · manual_settings · since 22
   ///
   /// 允许应用无需弹窗访问用户公共路径。
-  ///
-  /// 变更信息：在API 20-21，该权限面向系统应用开放；从API 22开始，面向普通应用开放。
   accessUserFullDisk(
     'ohos.permission.ACCESS_USER_FULL_DISK',
     '允许应用无需弹窗访问用户公共路径。',
@@ -360,7 +358,6 @@ enum OhosPermission {
     grantMode: PermissionGrantMode.manualSettings,
     category: PermissionCategory.restricted,
     since: 22,
-    changeNote: '在API 20-21，该权限面向系统应用开放；从API 22开始，面向普通应用开放。',
   ),
   /// ohos.permission.ACCESS_USER_PASSIVE_RECOGNITION · normal · system_grant · since 26
   ///
@@ -463,10 +460,10 @@ enum OhosPermission {
   ),
   /// ohos.permission.AUTO_RESTORE_MAIN_WINDOW · system_basic · system_grant · since 24
   ///
-  /// 允许应用使用闪控球的自动恢复到应用主窗口的能力。
+  /// 允许创建闪控球的应用在后台时，不通过用户点击闪控球的方式，直接调用 restoreMainWindow 接口将应用自身恢复到前台。
   autoRestoreMainWindow(
     'ohos.permission.AUTO_RESTORE_MAIN_WINDOW',
-    '允许应用使用闪控球的自动恢复到应用主窗口的能力。',
+    '允许创建闪控球的应用在后台时，不通过用户点击闪控球的方式，直接调用 restoreMainWindow 接口将应用自身恢复到前台。',
     level: PermissionLevel.systemBasic,
     grantMode: PermissionGrantMode.systemGrant,
     category: PermissionCategory.restricted,
@@ -1452,10 +1449,10 @@ enum OhosPermission {
   ),
   /// ohos.permission.FLOAT_VIEW · system_basic · user_grant · since 26
   ///
-  /// 允许应用使用闪控窗。
+  /// 允许应用使用闪控窗的能力。
   floatView(
     'ohos.permission.FLOAT_VIEW',
-    '允许应用使用闪控窗。',
+    '允许应用使用闪控窗的能力。',
     level: PermissionLevel.systemBasic,
     grantMode: PermissionGrantMode.userGrant,
     category: PermissionCategory.restricted,
@@ -1628,7 +1625,7 @@ enum OhosPermission {
   ///
   /// 允许应用查询其他应用的流量数据。
   ///
-  /// 变更信息：API 10-11，ACL使能为false；从API 12开始，变更为true。对于API版本10-24，权限的开放范围为系统应用；从API版本26.0.0开始，开放范围变更为普通应用。
+  /// 变更信息：API 10-11，是否支持证书授权为false；从API 12开始，变更为true。对于API版本10-24，权限的开放范围为系统应用；从API版本26.0.0开始，开放范围变更为普通应用。
   getNetworkStats(
     'ohos.permission.GET_NETWORK_STATS',
     '允许应用查询其他应用的流量数据。',
@@ -1636,7 +1633,7 @@ enum OhosPermission {
     grantMode: PermissionGrantMode.systemGrant,
     category: PermissionCategory.restricted,
     since: 10,
-    changeNote: 'API 10-11，ACL使能为false；从API 12开始，变更为true。对于API版本10-24，权限的开放范围为系统应用；从API版本26.0.0开始，开放范围变更为普通应用。',
+    changeNote: 'API 10-11，是否支持证书授权为false；从API 12开始，变更为true。对于API版本10-24，权限的开放范围为系统应用；从API版本26.0.0开始，开放范围变更为普通应用。',
   ),
   /// ohos.permission.GET_NET_FIREWALL · system_basic · system_grant · since 12
   ///
@@ -2647,8 +2644,6 @@ enum OhosPermission {
   /// ohos.permission.SCAN_REMEDIATE_VIRUS · system_basic · system_grant · since 24
   ///
   /// 允许应用执行病毒扫描和处置操作。
-  ///
-  /// 变更信息：API 7-19该权限仅向系统应用开放；从API 20开始，开放范围从系统应用变更为企业普通应用。
   scanRemediateVirus(
     'ohos.permission.SCAN_REMEDIATE_VIRUS',
     '允许应用执行病毒扫描和处置操作。',
@@ -2656,7 +2651,6 @@ enum OhosPermission {
     grantMode: PermissionGrantMode.systemGrant,
     category: PermissionCategory.enterprise,
     since: 24,
-    changeNote: 'API 7-19该权限仅向系统应用开放；从API 20开始，开放范围从系统应用变更为企业普通应用。',
   ),
   /// ohos.permission.SET_ABILITY_INSTANCE_INFO · normal · system_grant · since 15
   ///
@@ -3140,6 +3134,375 @@ enum OhosPermission {
     category: PermissionCategory.restricted,
     since: 9,
     changeNote: '在API 9-19，该权限面向系统应用开放；从API 20开始，面向普通应用开放。',
+  ),
+  /// ohos.permission.atomicService.MANAGE_AGING · system_basic · system_grant · since 23
+  ///
+  /// 允许元服务申请差异化的老化策略。
+  atomicserviceManageAging(
+    'ohos.permission.atomicService.MANAGE_AGING',
+    '允许元服务申请差异化的老化策略。',
+    level: PermissionLevel.systemBasic,
+    grantMode: PermissionGrantMode.systemGrant,
+    category: PermissionCategory.restricted,
+    since: 23,
+  ),
+  /// ohos.permission.atomicService.MANAGE_STORAGE · system_basic · system_grant · since 20
+  ///
+  /// 允许元服务小游戏进行存储空间大小的管理。
+  atomicserviceManageStorage(
+    'ohos.permission.atomicService.MANAGE_STORAGE',
+    '允许元服务小游戏进行存储空间大小的管理。',
+    level: PermissionLevel.systemBasic,
+    grantMode: PermissionGrantMode.systemGrant,
+    category: PermissionCategory.restricted,
+    since: 20,
+  ),
+  /// ohos.permission.kernel.ALLOW_DEBUG · normal · system_grant · since 20
+  ///
+  /// 允许C/C++程序被调试。
+  kernelAllowDebug(
+    'ohos.permission.kernel.ALLOW_DEBUG',
+    '允许C/C++程序被调试。',
+    level: PermissionLevel.normal,
+    grantMode: PermissionGrantMode.systemGrant,
+    category: PermissionCategory.openSystemGrant,
+    since: 20,
+  ),
+  /// ohos.permission.kernel.ALLOW_EXECUTABLE_FORT_MEMORY · system_basic · system_grant · since 14
+  ///
+  /// 允许系统JS引擎申请带MAP_FORT标识的匿名可执行内存。
+  kernelAllowExecutableFortMemory(
+    'ohos.permission.kernel.ALLOW_EXECUTABLE_FORT_MEMORY',
+    '允许系统JS引擎申请带MAP_FORT标识的匿名可执行内存。',
+    level: PermissionLevel.systemBasic,
+    grantMode: PermissionGrantMode.systemGrant,
+    category: PermissionCategory.restricted,
+    since: 14,
+  ),
+  /// ohos.permission.kernel.ALLOW_PTRACE_READ · system_basic · system_grant · since 26
+  ///
+  /// 允许应用通过PTRACE读能力获取应用内进程的寄存器及内存信息。
+  kernelAllowPtraceRead(
+    'ohos.permission.kernel.ALLOW_PTRACE_READ',
+    '允许应用通过PTRACE读能力获取应用内进程的寄存器及内存信息。',
+    level: PermissionLevel.systemBasic,
+    grantMode: PermissionGrantMode.systemGrant,
+    category: PermissionCategory.restricted,
+    since: 26,
+  ),
+  /// ohos.permission.kernel.ALLOW_WRITABLE_CODE_MEMORY · system_basic · system_grant · since 14
+  ///
+  /// 允许应用申请可写可执行匿名内存，该能力主要用于为应用自带引擎（如 JS 引擎、游戏脚本引擎等）提供即时编译（JIT）能力，提升代码执行效率。
+  kernelAllowWritableCodeMemory(
+    'ohos.permission.kernel.ALLOW_WRITABLE_CODE_MEMORY',
+    '允许应用申请可写可执行匿名内存，该能力主要用于为应用自带引擎（如 JS 引擎、游戏脚本引擎等）提供即时编译（JIT）能力，提升代码执行效率。',
+    level: PermissionLevel.systemBasic,
+    grantMode: PermissionGrantMode.systemGrant,
+    category: PermissionCategory.restricted,
+    since: 14,
+  ),
+  /// ohos.permission.kernel.AS_LDK_DRIVER · system_basic · system_grant · since 26
+  ///
+  /// 允许应用安装PCIe驱动。
+  kernelAsLdkDriver(
+    'ohos.permission.kernel.AS_LDK_DRIVER',
+    '允许应用安装PCIe驱动。',
+    level: PermissionLevel.systemBasic,
+    grantMode: PermissionGrantMode.systemGrant,
+    category: PermissionCategory.restricted,
+    since: 26,
+  ),
+  /// ohos.permission.kernel.AUTH_AUDIT_EVENT · system_basic · system_grant · since 20
+  ///
+  /// 允许企业安全应用阻断安全审计事件。
+  kernelAuthAuditEvent(
+    'ohos.permission.kernel.AUTH_AUDIT_EVENT',
+    '允许企业安全应用阻断安全审计事件。',
+    level: PermissionLevel.systemBasic,
+    grantMode: PermissionGrantMode.systemGrant,
+    category: PermissionCategory.enterprise,
+    since: 20,
+  ),
+  /// ohos.permission.kernel.DEBUGGER · normal · system_grant · since 20
+  ///
+  /// 允许应用获取调试能力。
+  kernelDebugger(
+    'ohos.permission.kernel.DEBUGGER',
+    '允许应用获取调试能力。',
+    level: PermissionLevel.normal,
+    grantMode: PermissionGrantMode.systemGrant,
+    category: PermissionCategory.openSystemGrant,
+    since: 20,
+  ),
+  /// ohos.permission.kernel.DISABLE_CODE_MEMORY_PROTECTION · system_basic · system_grant · since 14
+  ///
+  /// 允许应用禁用本应用的代码运行时完整性保护。
+  kernelDisableCodeMemoryProtection(
+    'ohos.permission.kernel.DISABLE_CODE_MEMORY_PROTECTION',
+    '允许应用禁用本应用的代码运行时完整性保护。',
+    level: PermissionLevel.systemBasic,
+    grantMode: PermissionGrantMode.systemGrant,
+    category: PermissionCategory.restricted,
+    since: 14,
+  ),
+  /// ohos.permission.kernel.DISABLE_GOTPLT_RO_PROTECTION · system_basic · system_grant · since 17
+  ///
+  /// 允许应用关闭进程内.got.plt段的只读保护。
+  kernelDisableGotpltRoProtection(
+    'ohos.permission.kernel.DISABLE_GOTPLT_RO_PROTECTION',
+    '允许应用关闭进程内.got.plt段的只读保护。',
+    level: PermissionLevel.systemBasic,
+    grantMode: PermissionGrantMode.systemGrant,
+    category: PermissionCategory.restricted,
+    since: 17,
+  ),
+  /// ohos.permission.kernel.EXEMPT_ANONYMOUS_EXECUTABLE_MEMORY · normal · system_grant · since 23
+  ///
+  /// 允许声明匿名可执行内存。
+  kernelExemptAnonymousExecutableMemory(
+    'ohos.permission.kernel.EXEMPT_ANONYMOUS_EXECUTABLE_MEMORY',
+    '允许声明匿名可执行内存。',
+    level: PermissionLevel.normal,
+    grantMode: PermissionGrantMode.systemGrant,
+    category: PermissionCategory.openSystemGrant,
+    since: 23,
+  ),
+  /// ohos.permission.kernel.IGNORE_LIBRARY_VALIDATION · normal · system_grant · since 20
+  ///
+  /// 允许独立二进制程序加载具有不同ownerid的独立二进制SO。
+  kernelIgnoreLibraryValidation(
+    'ohos.permission.kernel.IGNORE_LIBRARY_VALIDATION',
+    '允许独立二进制程序加载具有不同ownerid的独立二进制SO。',
+    level: PermissionLevel.normal,
+    grantMode: PermissionGrantMode.systemGrant,
+    category: PermissionCategory.openSystemGrant,
+    since: 20,
+  ),
+  /// ohos.permission.kernel.LOAD_CERTSIGN_LIBRARY · system_basic · system_grant · since 26
+  ///
+  /// 允许应用加载二进制证书签名与调试证书签名的共享库。
+  kernelLoadCertsignLibrary(
+    'ohos.permission.kernel.LOAD_CERTSIGN_LIBRARY',
+    '允许应用加载二进制证书签名与调试证书签名的共享库。',
+    level: PermissionLevel.systemBasic,
+    grantMode: PermissionGrantMode.systemGrant,
+    category: PermissionCategory.restricted,
+    since: 26,
+  ),
+  /// ohos.permission.kernel.LOAD_CERTSIGN_LIBRARY_FOR_WEB · system_basic · system_grant · since 26
+  ///
+  /// 允许应用加载二进制证书签名的插件库。
+  kernelLoadCertsignLibraryForWeb(
+    'ohos.permission.kernel.LOAD_CERTSIGN_LIBRARY_FOR_WEB',
+    '允许应用加载二进制证书签名的插件库。',
+    level: PermissionLevel.systemBasic,
+    grantMode: PermissionGrantMode.systemGrant,
+    category: PermissionCategory.enterprise,
+    since: 26,
+  ),
+  /// ohos.permission.kernel.LOAD_INDEPENDENT_LIBRARY · system_basic · system_grant · since 20
+  ///
+  /// 允许应用加载二进制证书签名、调试证书签名、自签名的共享库。
+  ///
+  /// 变更信息：在API 20-21，该权限面向系统应用开放；从API 22开始，面向普通应用开放。
+  kernelLoadIndependentLibrary(
+    'ohos.permission.kernel.LOAD_INDEPENDENT_LIBRARY',
+    '允许应用加载二进制证书签名、调试证书签名、自签名的共享库。',
+    level: PermissionLevel.systemBasic,
+    grantMode: PermissionGrantMode.systemGrant,
+    category: PermissionCategory.restricted,
+    since: 20,
+    changeNote: '在API 20-21，该权限面向系统应用开放；从API 22开始，面向普通应用开放。',
+  ),
+  /// ohos.permission.kernel.NET_RAW · normal · system_grant · since 20
+  ///
+  /// 允许应用抓取网络数据包。
+  kernelNetRaw(
+    'ohos.permission.kernel.NET_RAW',
+    '允许应用抓取网络数据包。',
+    level: PermissionLevel.normal,
+    grantMode: PermissionGrantMode.systemGrant,
+    category: PermissionCategory.openSystemGrant,
+    since: 20,
+  ),
+  /// ohos.permission.kernel.SUPPORT_LOCAL_PLUGIN · system_basic · system_grant · since 26
+  ///
+  /// 允许应用安装与加载自分发插件。
+  kernelSupportLocalPlugin(
+    'ohos.permission.kernel.SUPPORT_LOCAL_PLUGIN',
+    '允许应用安装与加载自分发插件。',
+    level: PermissionLevel.systemBasic,
+    grantMode: PermissionGrantMode.systemGrant,
+    category: PermissionCategory.restricted,
+    since: 26,
+  ),
+  /// ohos.permission.kernel.TRAFFIC_FILTER · system_basic · system_grant · since 26
+  ///
+  /// 允许应用在网络流量路径内检查数据包并决定是否放行，以及将网络流量重定向到本地端口。
+  kernelTrafficFilter(
+    'ohos.permission.kernel.TRAFFIC_FILTER',
+    '允许应用在网络流量路径内检查数据包并决定是否放行，以及将网络流量重定向到本地端口。',
+    level: PermissionLevel.systemBasic,
+    grantMode: PermissionGrantMode.systemGrant,
+    category: PermissionCategory.enterprise,
+    since: 26,
+  ),
+  /// ohos.permission.kernel.USB_CAPTURE · normal · system_grant · since 26
+  ///
+  /// 允许应用抓取USB数据包。
+  kernelUsbCapture(
+    'ohos.permission.kernel.USB_CAPTURE',
+    '允许应用抓取USB数据包。',
+    level: PermissionLevel.normal,
+    grantMode: PermissionGrantMode.systemGrant,
+    category: PermissionCategory.openSystemGrant,
+    since: 26,
+  ),
+  /// ohos.permission.sec.ACCESS_UDID · system_basic · system_grant · since 7
+  ///
+  /// 允许应用获取UDID。
+  ///
+  /// 变更信息：API 7-19该权限仅向系统应用开放；从API 20开始，开放范围从系统应用变更为企业普通应用。
+  secAccessUdid(
+    'ohos.permission.sec.ACCESS_UDID',
+    '允许应用获取UDID。',
+    level: PermissionLevel.systemBasic,
+    grantMode: PermissionGrantMode.systemGrant,
+    category: PermissionCategory.enterprise,
+    since: 7,
+    changeNote: 'API 7-19该权限仅向系统应用开放；从API 20开始，开放范围从系统应用变更为企业普通应用。',
+  ),
+  /// ohos.permission.vehicle.ACCELERATOR_PEDAL_INFO · system_basic · system_grant · since 26
+  ///
+  /// 允许应用订阅、获取加速踏板对手件状态信息。
+  vehicleAcceleratorPedalInfo(
+    'ohos.permission.vehicle.ACCELERATOR_PEDAL_INFO',
+    '允许应用订阅、获取加速踏板对手件状态信息。',
+    level: PermissionLevel.systemBasic,
+    grantMode: PermissionGrantMode.systemGrant,
+    category: PermissionCategory.restricted,
+    since: 26,
+  ),
+  /// ohos.permission.vehicle.ACCESS_CAR_SECURITY_PRIVACY · normal · system_grant · since 26
+  ///
+  /// 允许应用访问车载安全隐私服务的接口。
+  vehicleAccessCarSecurityPrivacy(
+    'ohos.permission.vehicle.ACCESS_CAR_SECURITY_PRIVACY',
+    '允许应用访问车载安全隐私服务的接口。',
+    level: PermissionLevel.normal,
+    grantMode: PermissionGrantMode.systemGrant,
+    category: PermissionCategory.openSystemGrant,
+    since: 26,
+  ),
+  /// ohos.permission.vehicle.BRAKE_PEDAL_INFO · system_basic · system_grant · since 26
+  ///
+  /// 允许应用订阅、获取制动踏板对手件状态信息。
+  vehicleBrakePedalInfo(
+    'ohos.permission.vehicle.BRAKE_PEDAL_INFO',
+    '允许应用订阅、获取制动踏板对手件状态信息。',
+    level: PermissionLevel.systemBasic,
+    grantMode: PermissionGrantMode.systemGrant,
+    category: PermissionCategory.restricted,
+    since: 26,
+  ),
+  /// ohos.permission.vehicle.CONTROL_INTERIOR_LIGHT · system_basic · system_grant · since 26
+  ///
+  /// 允许应用设置车内灯光对手件状态。
+  vehicleControlInteriorLight(
+    'ohos.permission.vehicle.CONTROL_INTERIOR_LIGHT',
+    '允许应用设置车内灯光对手件状态。',
+    level: PermissionLevel.systemBasic,
+    grantMode: PermissionGrantMode.systemGrant,
+    category: PermissionCategory.restricted,
+    since: 26,
+  ),
+  /// ohos.permission.vehicle.DRIVE_INFORMATION_INFO · system_basic · system_grant · since 26
+  ///
+  /// 允许应用订阅、获取行车信息模块对手件状态信息。
+  vehicleDriveInformationInfo(
+    'ohos.permission.vehicle.DRIVE_INFORMATION_INFO',
+    '允许应用订阅、获取行车信息模块对手件状态信息。',
+    level: PermissionLevel.systemBasic,
+    grantMode: PermissionGrantMode.systemGrant,
+    category: PermissionCategory.restricted,
+    since: 26,
+  ),
+  /// ohos.permission.vehicle.HIMA_DATA_READ · normal · system_grant · since 26
+  ///
+  /// 允许应用读取HIMA云数据。
+  vehicleHimaDataRead(
+    'ohos.permission.vehicle.HIMA_DATA_READ',
+    '允许应用读取HIMA云数据。',
+    level: PermissionLevel.normal,
+    grantMode: PermissionGrantMode.systemGrant,
+    category: PermissionCategory.openSystemGrant,
+    since: 26,
+  ),
+  /// ohos.permission.vehicle.HIMA_DATA_WRITE · normal · system_grant · since 26
+  ///
+  /// 允许应用将数据写入HIMA云。
+  vehicleHimaDataWrite(
+    'ohos.permission.vehicle.HIMA_DATA_WRITE',
+    '允许应用将数据写入HIMA云。',
+    level: PermissionLevel.normal,
+    grantMode: PermissionGrantMode.systemGrant,
+    category: PermissionCategory.openSystemGrant,
+    since: 26,
+  ),
+  /// ohos.permission.vehicle.INTERIOR_LIGHT_INFO · system_basic · system_grant · since 26
+  ///
+  /// 允许应用订阅、获取车内灯光对手件状态信息。
+  vehicleInteriorLightInfo(
+    'ohos.permission.vehicle.INTERIOR_LIGHT_INFO',
+    '允许应用订阅、获取车内灯光对手件状态信息。',
+    level: PermissionLevel.systemBasic,
+    grantMode: PermissionGrantMode.systemGrant,
+    category: PermissionCategory.restricted,
+    since: 26,
+  ),
+  /// ohos.permission.vehicle.MMA_ENERGYREFILL · system_basic · system_grant · since 26
+  ///
+  /// 允许车上应用获取当前车辆的补能状态。
+  vehicleMmaEnergyrefill(
+    'ohos.permission.vehicle.MMA_ENERGYREFILL',
+    '允许车上应用获取当前车辆的补能状态。',
+    level: PermissionLevel.systemBasic,
+    grantMode: PermissionGrantMode.systemGrant,
+    category: PermissionCategory.restricted,
+    since: 26,
+  ),
+  /// ohos.permission.vehicle.MMA_SPATIALACTION · system_basic · system_grant · since 26
+  ///
+  /// 允许车载应用调用空间手势接口，完成乘客与屏幕隔空交互。
+  vehicleMmaSpatialaction(
+    'ohos.permission.vehicle.MMA_SPATIALACTION',
+    '允许车载应用调用空间手势接口，完成乘客与屏幕隔空交互。',
+    level: PermissionLevel.systemBasic,
+    grantMode: PermissionGrantMode.systemGrant,
+    category: PermissionCategory.restricted,
+    since: 26,
+  ),
+  /// ohos.permission.vehicle.MMA_WEATHER · system_basic · system_grant · since 26
+  ///
+  /// 允许车上应用获取车辆所处环境的实时天气。
+  vehicleMmaWeather(
+    'ohos.permission.vehicle.MMA_WEATHER',
+    '允许车上应用获取车辆所处环境的实时天气。',
+    level: PermissionLevel.systemBasic,
+    grantMode: PermissionGrantMode.systemGrant,
+    category: PermissionCategory.restricted,
+    since: 26,
+  ),
+  /// ohos.permission.vehicle.STEERINGWHEEL_INFO · system_basic · system_grant · since 26
+  ///
+  /// 允许应用订阅、获取方向盘对手件状态信息。
+  vehicleSteeringwheelInfo(
+    'ohos.permission.vehicle.STEERINGWHEEL_INFO',
+    '允许应用订阅、获取方向盘对手件状态信息。',
+    level: PermissionLevel.systemBasic,
+    grantMode: PermissionGrantMode.systemGrant,
+    category: PermissionCategory.restricted,
+    since: 26,
   ),
   ;
 

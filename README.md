@@ -62,12 +62,12 @@ The dialog itself needs no host code: the plugin is `AbilityAware`, so the engin
 | `HarmonyPermission.check(p)` | `Future<bool>` | No dialog |
 | `HarmonyPermission.request([p…])` | `Future<Map<OhosPermission, PermissionRequestResult>>` | One aggregated system dialog, results keyed by input; each result gives the outcome plus `dialogShown` / typed `errorReason`, so it tells "user just denied" from "no dialog anymore, go to Settings" |
 | `HarmonyPermission.ensure(p)` | `Future<bool>` | `check`, then `request` once if denied |
-| `OhosPermission` | 267 entries | `value` / `description` / `level` / `grantMode` / `category` / `since` / `changeNote`, plus `fromValue` / `needsUserGrant` / `restricted` / `needsAcl` |
+| `OhosPermission` | 300 entries | `value` / `description` / `level` / `grantMode` / `category` / `since` / `changeNote`, plus `fromValue` / `needsUserGrant` / `restricted` / `needsAcl` |
 | `permissionsDocUpdatedAt` | `Map<PermissionCategory, String>` | Official update time of each category page at scrape time — the version anchor for the snapshot |
 
 ## Example app
 
-`example/` is a runnable HarmonyOS demo: pick a permission, run `check` / `request` / `ensure` on the left, read the outcome and the official metadata on the right. The button next to the picker opens a searchable list of all 267 permissions, filterable by category, level, grant mode and `since`, and hands the pick back to the panel.
+`example/` is a runnable HarmonyOS demo: pick a permission, run `check` / `request` / `ensure` on the left, read the outcome and the official metadata on the right. The button next to the picker opens a searchable list of all 300 permissions, filterable by category, level, grant mode and `since`, and hands the pick back to the panel.
 
 | Control panel | Permission list |
 | --- | --- |

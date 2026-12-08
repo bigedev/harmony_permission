@@ -6,7 +6,11 @@ HarmonyOS adaptation releases are versioned separately and tracked in
 [CHANGELOG.OpenHarmony.md](CHANGELOG.OpenHarmony.md); this file stays the entry point for
 anyone who just wants to know what the package does today.
 
-## 0.1.0
+## 0.1.1 - 2026-12-08
+
+* Refresh the generated permission snapshot from Huawei's `doccenter-capabilities` category pages: 300 entries (33 added, none removed), with the restricted, enterprise and MDM pages pinned to 2026-12-08 16:50.
+
+## 0.1.0 - 2026-11-15
 
 * Initial release: `HarmonyPermission.check` / `request` / `ensure` over the
   `harmony_permission` MethodChannel, backed by `abilityAccessCtrl`.

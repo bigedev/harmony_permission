@@ -19,22 +19,24 @@
 import 'dart:io';
 import 'dart:math' as math;
 
-/// 华为文档中心「应用权限」索引页下挂的分类页（2026-10-20 取自
+/// 华为文档中心「应用权限」索引页下挂的分类页（2026-12-08 取自
 /// https://developer.huawei.com/consumer/cn/doc/doccenter-capabilities/app-permissions）。
 /// 这些页面就是各权限的权威清单；普通应用只可能申请到前 5 类。
 const Map<String, String> _categoryDocs = <String, String>{
-  '开放权限（系统授权）': 'https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/permissions-for-all',
+  '开放权限（系统授权）':
+      'https://developer.huawei.com/consumer/cn/doc/doccenter-capabilities/permissions-for-all',
   '开放权限（用户授权）':
-      'https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/permissions-for-all-user',
-  '受限开放权限': 'https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/restricted-permissions',
+      'https://developer.huawei.com/consumer/cn/doc/doccenter-capabilities/permissions-for-all-user',
+  '受限开放权限':
+      'https://developer.huawei.com/consumer/cn/doc/doccenter-capabilities/restricted-permissions',
   '企业类应用可用权限':
-      'https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/permissions-for-enterprise-apps',
+      'https://developer.huawei.com/consumer/cn/doc/doccenter-capabilities/permissions-for-enterprise-apps',
   'MDM 应用可用权限':
-      'https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/permissions-for-mdm-apps',
+      'https://developer.huawei.com/consumer/cn/doc/doccenter-capabilities/permissions-for-mdm-apps',
 };
 
 final RegExp _headingPattern = RegExp(
-  r'<h2 id="ohospermission[a-z0-9_]*">\s*(ohos\.permission\.[A-Z0-9_]+)',
+  r'<h2 id="ohospermission[a-z0-9_]*">\s*(ohos\.permission\.[A-Za-z0-9_.]+)',
 );
 final RegExp _paragraphPattern = RegExp(r'<p[^>]*>(.*?)</p>', dotAll: true);
 final RegExp _levelPattern = RegExp(r'权限级别</strong>\s*[：:]\s*([a-zA-Z_]+)');
@@ -312,7 +314,7 @@ Set<String> _readExistingValues() {
     return <String>{};
   }
   return RegExp(
-    r"'(ohos\.permission\.[A-Z0-9_]+)'",
+    r"'(ohos\.permission\.[A-Za-z0-9_.]+)'",
   ).allMatches(file.readAsStringSync()).map((RegExpMatch m) => m.group(1)!).toSet();
 }
 
@@ -505,12 +507,13 @@ String _generate(
 String _escape(String text) =>
     text.replaceAll(r'\', r'\\').replaceAll("'", r"\'").replaceAll('\n', ' ');
 
-/// `ohos.permission.READ_PASTEBOARD` → `readPasteboard`。
+/// `ohos.permission.READ_PASTEBOARD` → `readPasteboard`；
+/// `ohos.permission.kernel.ALLOW_DEBUG` → `kernelAllowDebug`。
 String _dartName(String permission, Map<String, String> used) {
   final String bare = permission.substring('ohos.permission.'.length);
   final List<String> parts = bare
       .toLowerCase()
-      .split('_')
+      .split(RegExp(r'[._]+'))
       .where((String part) => part.isNotEmpty)
       .toList();
   final StringBuffer name = StringBuffer();

@@ -10,11 +10,18 @@ Every release below corresponds to a git tag equal to the package version in
 
 Rules:
 - Newest version block goes on top.
-- Heading format: ## {version}
+- Heading format: ## {version} - {YYYY-MM-DD} (date from the annotated git tag)
 - Entries start with "* " and are written in English; derive them from the adaptation commits.
 -->
 
-## 0.1.0
+## 0.1.1 - 2026-12-08
+
+> Permission snapshot: Huawei docs of 2026-09-09 / 2026-11-11 / 2026-12-08 (300 entries); the per-page update times are exposed as `permissionsDocUpdatedAt`.
+
+* Refresh the generated `OhosPermission` enum from 267 to 300 entries (33 added, none removed) after switching the generator to the `doccenter-capabilities` category pages linked from the [Application Permissions](https://developer.huawei.com/consumer/cn/doc/doccenter-capabilities/app-permissions) index; the restricted, enterprise and MDM pages are pinned to 2026-12-08 16:50.
+* Update `tool/sync_permissions.dart` to accept dotted permission names (`kernel.*`, `vehicle.*`, `atomicService.*`, `sec.*`) both when scraping the docs and when deriving Dart enum member names.
+
+## 0.1.0 - 2026-11-15
 
 > Permission snapshot: Huawei docs of 2026-09-09 / 2026-11-11 / 2026-11-13 (267 entries); the per-page update times are exposed as `permissionsDocUpdatedAt`.
 

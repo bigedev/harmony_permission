@@ -90,9 +90,9 @@ void main() {
   });
 
   test('变更信息按官方文档抓取', () {
-    const OhosPermission fullDisk = OhosPermission.accessUserFullDisk;
-    expect(fullDisk.changeNote, isNotNull);
-    expect(fullDisk.grantMode, PermissionGrantMode.manualSettings);
+    const OhosPermission screenRecording = OhosPermission.customScreenRecording;
+    expect(screenRecording.changeNote, isNotNull);
+    expect(screenRecording.grantMode, PermissionGrantMode.manualSettings);
 
     final int withNote = OhosPermission.values
         .where((OhosPermission p) => p.changeNote != null)

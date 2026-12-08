@@ -22,7 +22,7 @@ flutter build hap --debug --no-codesign
 
 ## 查权限：权限列表
 
-下拉只放了演示用的几条，267 条全量在「权限列表」里（下拉右侧的按钮进去）。四个维度都能筛，互相是「与」：
+下拉只放了演示用的几条，300 条全量在「权限列表」里（下拉右侧的按钮进去）。四个维度都能筛，互相是「与」：
 
 | 维度 | 控件 | 说明 |
 | --- | --- | --- |
@@ -64,7 +64,7 @@ flutter build hap --debug --no-codesign
 | 文件 | 作用 |
 | --- | --- |
 | `lib/main.dart` | 控制面板（三条 API 各一个按钮 + 权限信息卡片（标签 + 说明 + 变更说明 + 该分类的官方更新时间与快照同步时间）+ ACL 被拒绝演示）；`request` 的结果会把 `dialogShown` 翻成人话：已授予 / 本次拒绝 / 系统不再弹框需去设置。布局随宽度自适应：宽屏左右分栏，竖屏控制项固定顶部、结果区独立滚动（可清空 / 可选中复制），ACL 演示与说明收进 AppBar 的弹窗 |
-| `lib/permissions_browser.dart` | 权限列表（267 条）：分类 / 级别 / 授权方式 / 起始版本四个维度筛选 + 关键字搜索，点一行回填到控制面板。筛选条件抽成 `PermissionFilter`，可脱离界面单测 |
+| `lib/permissions_browser.dart` | 权限列表（300 条）：分类 / 级别 / 授权方式 / 起始版本四个维度筛选 + 关键字搜索，点一行回填到控制面板。筛选条件抽成 `PermissionFilter`，可脱离界面单测 |
 | `lib/permission_badges.dart` | 权限标签（级别 / 授权方式 / 分类页 / 需 ACL / since / `变更 API x`），控制面板与列表页共用，保证同一条权限在两处长得一样。变更徽标的版本取变更说明里出现过的最大 API 版本（官方句子按时间顺序写，如「在API 9-19，…；从API 20开始，…」），共 41 条权限带变更说明 |
 | `lib/api_walkthrough.dart` | `check` / `request` / `ensure` 走查（读代码用，含 `stdout` 打印） |
 | `lib/ensure_quietly.dart` | 通道不在（Android / iOS）时降级为 `false` / 空 Map 的三个薄封装 |
