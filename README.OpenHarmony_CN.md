@@ -8,16 +8,13 @@
 
 ### 1.1 安装方式
 
-本包未发布到 pub.dev（`publish_to: none`），按 Git 或本地路径引入。
+本包已发布到 pub.dev，优先用下面的版本约束；本地路径只用于插件本身开发。
 
-**方式一：Git 依赖（推荐）**
+**方式一：pub.dev（推荐）**
 
 ```yaml
 dependencies:
-  harmony_permission:
-    git:
-      url: https://atomgit.com/oh-flutter/harmony_permission.git
-      ref: main
+  harmony_permission: ^0.1.1
 ```
 
 **方式二：本地路径依赖**

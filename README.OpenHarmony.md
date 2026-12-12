@@ -8,16 +8,13 @@ A generic runtime-permission channel for HarmonyOS / OpenHarmony (`harmony_permi
 
 ### 1.1 Installation
 
-This package is not published to pub.dev (`publish_to: none`); pull it in via Git or a local path.
+The package is published on pub.dev; use the version constraint below. A local path is only for developing the plugin itself.
 
-**Option 1: Git dependency (recommended)**
+**Option 1: pub.dev (recommended)**
 
 ```yaml
 dependencies:
-  harmony_permission:
-    git:
-      url: https://atomgit.com/oh-flutter/harmony_permission.git
-      ref: main
+  harmony_permission: ^0.1.1
 ```
 
 **Option 2: Local path dependency**

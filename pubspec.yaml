@@ -1,14 +1,12 @@
 name: harmony_permission
 description: >-
-  Runtime permission channel for HarmonyOS / OpenHarmony: check and request
-  permissions by name with a typed enum, and tell "denied just now" from
-  "no dialog anymore". OHOS is the only platform implementation.
+  Runtime permission channel for Flutter on HarmonyOS / OpenHarmony: check and
+  request by typed enum, with dialog-shown and error-reason details.
 version: 0.1.1
-publish_to: none
-homepage: https://atomgit.com/oh-flutter/harmony_permission
-repository: https://atomgit.com/oh-flutter/harmony_permission
-issue_tracker: https://atomgit.com/oh-flutter/harmony_permission/issues
-documentation: https://atomgit.com/oh-flutter/harmony_permission/blob/main/README.OpenHarmony_CN.md
+homepage: https://github.com/bigedev/harmony_permission
+repository: https://github.com/bigedev/harmony_permission
+issue_tracker: https://github.com/bigedev/harmony_permission/issues
+documentation: https://github.com/bigedev/harmony_permission/blob/main/README.OpenHarmony_CN.md
 license: MIT
 topics:
   - flutter

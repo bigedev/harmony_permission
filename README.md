@@ -13,10 +13,7 @@ Ask for a permission by name and get its outcome: granted or not, whether the sy
 
 ```yaml
 dependencies:
-  harmony_permission:
-    git:
-      url: https://atomgit.com/oh-flutter/harmony_permission.git
-      ref: main
+  harmony_permission: ^0.1.1
 ```
 
 ```bash
